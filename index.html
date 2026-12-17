@@ -58,7 +58,7 @@ img{max-width:100%}
 
 <style>
 .hero{padding:64px 0 40px}
-.hero .shell{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center}
+.hero .shell{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:center}
 .hero .mono{color:var(--plum)}
 .hero h1{font:400 clamp(2.8rem,7.2vw,5.2rem)/1 var(--display);letter-spacing:-.03em;margin:14px 0 24px}
 .hero h1 em{font-style:italic;color:var(--plum)}
@@ -69,7 +69,7 @@ img{max-width:100%}
 .pills a:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
 .pills li:first-child a{background:var(--plum);border-color:var(--plum);color:var(--paper)}
 .pills li:first-child a:hover{background:var(--ink);border-color:var(--ink)}
-.portrait{position:relative;width:280px;justify-self:end;margin:12px 14px 14px 0}
+.portrait{position:relative;width:280px;order:-1;justify-self:start;margin:12px 14px 14px 0}
 .portrait::before{content:"";position:absolute;inset:0;border:1.5px solid var(--plum);border-radius:140px 140px 20px 20px;transform:translate(14px,14px)}
 .portrait img{position:relative;display:block;width:280px;height:350px;object-fit:cover;border-radius:140px 140px 20px 20px;background:var(--tint)}
 @media (max-width:860px){.hero{padding:36px 0 28px}.hero .shell{grid-template-columns:minmax(0,1fr);gap:30px}
@@ -240,9 +240,9 @@ h3{font:600 18px/1.35 var(--body)}
       <li>
         <span class="yr">2025</span>
         <div>
-          <p class="t">An AI-driven Requirements Engineering Framework Tailored for Evaluating AI-Based Software</p>
-          <p class="a">H. Barzamini, <b>F. Nazaritiji</b>, A. Brockmann, M. Rahimi, H. Ferdowsi</p>
-          <p class="v">Proceedings of the 33rd IEEE/ACM International Conference on Program Comprehension (ICPC)</p>
+          <p class="t"><a href="https://doi.org/10.1109/CAIN66642.2025.00025">An AI-driven Requirements Engineering Framework Tailored for Evaluating AI-Based Software</a></p>
+          <p class="a">H. Barzamini, <b>F. Nazaritiji</b>, A. Brockmann, H. Ferdowsi, M. Rahimi</p>
+          <p class="v">Proceedings of the 4th IEEE/ACM International Conference on AI Engineering – Software Engineering for AI (CAIN), pp. 138–149</p>
         </div>
       </li>
       <li>
@@ -266,52 +266,78 @@ h3{font:600 18px/1.35 var(--body)}
 .line p.d,.line ul{font-size:16px;line-height:1.55;margin:8px 0 0;max-width:42em}
 .line ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
 </style>
+<style>
+.places{display:flex;flex-direction:column}
+.place{padding:26px 0;border-top:1px solid var(--line)}
+.place:first-child{padding-top:0;border-top:0}
+.place:last-child{padding-bottom:0}
+.place>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 18px;margin-bottom:16px}
+.place>header h3{font:400 25px/1.2 var(--display);letter-spacing:-.01em}
+.roles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.roles li{position:relative;padding-left:24px}
+.roles li::before{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:var(--c)}
+.roles .r{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0}
+.roles .r strong{font:600 17px/1.4 var(--body)}
+.roles .d{font-size:16px;line-height:1.55;margin:3px 0 0;max-width:40em;color:var(--soft)}
+.roles .d em{color:var(--ink)}
+</style>
 <section id="experience">
   <div class="shell two">
     <h2>Experience</h2>
-    <ol class="line">
-      <li class="research">
-        <p class="mono">2025 – now</p>
-        <h3>Assistant Research Scientist</h3>
-        <p class="org">University of Iowa · Iowa City, IA · part-time</p>
-        <p class="d">Health informatics research on caregiving and risk detection for Alzheimer's disease and related dementias: systematic literature reviews, analysis of health tracking data, and qualitative interviews with healthcare providers.</p>
-      </li>
-      <li class="research">
-        <p class="mono">2024 – 2025</p>
-        <h3>Data Science Researcher</h3>
-        <p class="org">DATA Laboratory, Northern Illinois University · remote · volunteer</p>
-        <p class="d">Reviewed the literature on methods built on large language models and tracked emerging trends for the lab's data science work.</p>
-      </li>
-      <li class="industry">
-        <p class="mono">2023 – 2024</p>
-        <h3>Data Scientist Intern</h3>
-        <p class="org">OSF HealthCare · Peoria, IL</p>
-        <ul>
-          <li>Built a predictive model for a personalized early-warning system for cardiac arrhythmia in hospitalized patients, with a dual-detector pipeline for real-time ECG signal processing.</li>
-          <li>Trained XGBoost and KNN classifiers to separate normal from abnormal heartbeats. Data resampling raised KNN accuracy by 21%, to 78%.</li>
-          <li>Added a second classifier based on deviation analysis that flags likely arrhythmias in upcoming heartbeats.</li>
-          <li>Set up automated exploratory data analysis tools to standardize practice across the team, and gave three talks to technical and non-technical audiences.</li>
+    <div class="places">
+      <article class="place">
+        <header><h3>University of Iowa</h3><p class="mono">Iowa City, IA · 2025 – now</p></header>
+        <ul class="roles">
+          <li class="research">
+            <p class="r"><strong>PhD research</strong><span class="mono">2025 – now</span></p>
+            <p class="d">Three projects so far: a systematic review on caregiving, a brain health project on Alzheimer's disease and related dementias, and MamaMoves, on sitting less during pregnancy. Research assistant in the summers of 2025 and 2026.</p>
+          </li>
+          <li class="teaching">
+            <p class="r"><strong>Teaching Assistant</strong><span class="mono">Fall 2025 – now</span></p>
+            <p class="d">Human-Computer Interaction (CS:4510), Introduction to Networks and Their Applications (CS:3640), and Computer Science II: Data Structures (CS:2230).</p>
+          </li>
         </ul>
-      </li>
-      <li class="research">
-        <p class="mono">2023 – 2024</p>
-        <h3>Master's Thesis Researcher</h3>
-        <p class="org">Northern Illinois University · DeKalb, IL</p>
-        <p class="d">Genetic diversity analysis of SARS-CoV-2 genomes using clustering and multidimensional scaling. Multiprocessing and better data handling made the analysis 20% more efficient.</p>
-      </li>
-      <li class="research">
-        <p class="mono">2022</p>
-        <h3>Research Assistant</h3>
-        <p class="org">R-AISE Center of Excellence, Northern Illinois University</p>
-        <p class="d">Built a dataset generator for image recognition that collects images, captions and related text through web scraping and NLP, and uses CLIP to check that labels match the images. Produced two datasets, for pedestrian and aircraft detection.</p>
-      </li>
-      <li class="research">
-        <p class="mono">2020</p>
-        <h3>Research Collaborator</h3>
-        <p class="org">Ohio University College of Business · remote</p>
-        <p class="d">Developed a convolutional neural network in Keras and TensorFlow for warehouse robot order picking, reaching 98.81% accuracy.</p>
-      </li>
-    </ol>
+      </article>
+      <article class="place">
+        <header><h3>Northern Illinois University</h3><p class="mono">DeKalb, IL · 2022 – 2025</p></header>
+        <ul class="roles">
+          <li class="research">
+            <p class="r"><strong>Data Science Researcher, DATA Lab</strong><span class="mono">2024 – 2025</span></p>
+            <p class="d">Volunteer work reviewing the literature on methods built on large language models.</p>
+          </li>
+          <li class="research">
+            <p class="r"><strong>Master's thesis</strong><span class="mono">2023 – 2024</span></p>
+            <p class="d"><em>Genomic Clustering and Comparative Analysis of SARS-CoV-2 Variants and Subvariants in Year 2022.</em></p>
+          </li>
+          <li class="teaching">
+            <p class="r"><strong>Teaching Assistant</strong><span class="mono">2022 – 2024</span></p>
+            <p class="d">Computer Programming in C++ (CSCI 240) and Intermediate Programming in C++ (CSCI 241).</p>
+          </li>
+          <li class="research">
+            <p class="r"><strong>Research Assistant, R-AISE Center of Excellence</strong><span class="mono">2022</span></p>
+            <p class="d">Built a dataset generator for image recognition that collects images and captions from the web and uses CLIP to check that labels match the images.</p>
+          </li>
+        </ul>
+      </article>
+      <article class="place">
+        <header><h3>OSF HealthCare</h3><p class="mono">Peoria, IL · 2023 – 2024</p></header>
+        <ul class="roles">
+          <li class="industry">
+            <p class="r"><strong>Data Scientist Intern</strong></p>
+            <p class="d">Built machine learning models for an early-warning system that flags cardiac arrhythmia in hospitalized patients from real-time ECG signals.</p>
+          </li>
+        </ul>
+      </article>
+      <article class="place">
+        <header><h3>Ohio University</h3><p class="mono">College of Business · remote · 2020</p></header>
+        <ul class="roles">
+          <li class="research">
+            <p class="r"><strong>Research Collaborator</strong></p>
+            <p class="d">Developed a convolutional neural network for warehouse robot order picking.</p>
+          </li>
+        </ul>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -425,7 +451,7 @@ h3{font:600 18px/1.35 var(--body)}
         <ol class="line">
           <li class="study">
             <p class="mono">2022</p>
-            <h3>Full scholarship, MS in Computer Science</h3>
+            <h3>Fully funded MS through a graduate teaching assistantship</h3>
             <p class="org">Northern Illinois University</p>
           </li>
           <li class="study">
@@ -435,8 +461,8 @@ h3{font:600 18px/1.35 var(--body)}
           </li>
           <li class="study">
             <p class="mono">2012</p>
-            <h3>Partial tuition fellowship, BS program</h3>
-            <p class="org">University of Mazandaran</p>
+            <h3>Merit-based partial tuition waiver, BS program</h3>
+            <p class="org">University of Mazandaran · for national entrance exam rank</p>
           </li>
         </ol>
       </div>
