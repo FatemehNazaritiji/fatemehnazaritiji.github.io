@@ -49,7 +49,6 @@ img{max-width:100%}
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#experience">Experience</a>
-      <a href="#teaching">Teaching</a>
       <a href="#projects">Projects</a>
       <a href="#education">Education</a>
     </nav>
@@ -57,7 +56,7 @@ img{max-width:100%}
 </header>
 
 <style>
-.hero{padding:64px 0 40px}
+.hero{padding:72px 0 72px}
 .hero .shell{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:center}
 .hero .mono{color:var(--plum)}
 .hero h1{font:400 clamp(2.8rem,7.2vw,5.2rem)/1 var(--display);letter-spacing:-.03em;margin:14px 0 24px}
@@ -67,8 +66,6 @@ img{max-width:100%}
 .pills{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .pills a{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);transition:background .15s,color .15s,transform .15s}
 .pills a:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
-.pills li:first-child a{background:var(--plum);border-color:var(--plum);color:var(--paper)}
-.pills li:first-child a:hover{background:var(--ink);border-color:var(--ink)}
 .portrait{position:relative;width:280px;order:-1;justify-self:start;margin:12px 14px 14px 0}
 .portrait::before{content:"";position:absolute;inset:0;border:1.5px solid var(--plum);border-radius:140px 140px 20px 20px;transform:translate(14px,14px)}
 .portrait img{position:relative;display:block;width:280px;height:350px;object-fit:cover;border-radius:140px 140px 20px 20px;background:var(--tint)}
@@ -93,66 +90,8 @@ img{max-width:100%}
 </section>
 
 <style>
-.track{padding:8px 0 56px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px 24px}
-.panel header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;margin-bottom:20px}
-.panel h2{font:400 23px/1.2 var(--display);letter-spacing:-.01em}
-.key{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:500;color:var(--soft)}
-.key li{display:flex;align-items:center;gap:7px}
-.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
-.study{--c:var(--study)}.research{--c:var(--research)}.industry{--c:var(--industry)}.teaching{--c:var(--teaching)}
-.scroll{overflow-x:auto}
-.grid{min-width:780px;position:relative;padding-top:26px;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 20%)}
-.grid::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:var(--line)}
-.years{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr)}
-.years span{font:500 12.5px/1 var(--mono);color:var(--soft);padding-left:7px;font-variant-numeric:tabular-nums}
-.lane{position:relative;height:34px;margin-top:8px}
-.seg{position:absolute;top:0;height:34px;left:var(--l);width:var(--w);background:var(--c);border-radius:9px;color:var(--onbar);font:600 13px/34px var(--body);padding:0 10px;white-space:nowrap;transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
-.seg.industry{color:#2a1c05}
-.seg.now{border-radius:9px 0 0 9px}
-.seg.sm{padding:0 4px;font-size:11.5px;text-align:center}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.note{margin-top:16px;font-size:14px;color:var(--soft)}
-@media (max-width:640px){.panel{padding:20px 16px 18px;border-radius:18px}}
+.study,.research,.industry,.teaching{--c:var(--plum)}
 </style>
-<section class="track" aria-labelledby="track-h">
-  <div class="shell">
-    <div class="panel">
-      <header>
-        <h2 id="track-h">2022 to 2026, tracked</h2>
-        <ul class="key" aria-label="Color key">
-          <li><span class="dot study"></span>Study</li>
-          <li><span class="dot research"></span>Research</li>
-          <li><span class="dot industry"></span>Industry</li>
-          <li><span class="dot teaching"></span>Teaching</li>
-        </ul>
-      </header>
-      <div class="scroll">
-        <div class="grid" role="img" aria-label="Timeline from 2022 to 2026. Study: MS at Northern Illinois University from January 2022 to May 2024, PhD at the University of Iowa from August 2025. Research: R-AISE lab in summer 2022, master's thesis from January 2023 to March 2024, DATA Laboratory from October 2024 to April 2025, research at Iowa from June 2025. Industry: OSF HealthCare from May 2023 to May 2024. Teaching: assistant at Northern Illinois from 2022 to 2024 and at Iowa from August 2025.">
-          <div class="years" aria-hidden="true"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
-          <div class="lane" aria-hidden="true">
-            <div class="seg study" style="--l:0%;--w:48.333%">MS, Northern Illinois University</div>
-            <div class="seg study now" style="--l:71.667%;--w:28.333%;--d:.35s">PhD, University of Iowa</div>
-          </div>
-          <div class="lane" aria-hidden="true">
-            <div class="seg research sm" style="--l:6.667%;--w:6.667%;--d:.1s">R-AISE</div>
-            <div class="seg research" style="--l:20%;--w:25%;--d:.2s">Master's thesis</div>
-            <div class="seg research" style="--l:55%;--w:11.667%;--d:.3s">DATA Lab</div>
-            <div class="seg research now" style="--l:68.333%;--w:31.667%;--d:.4s">MamaMoves, brain health</div>
-          </div>
-          <div class="lane" aria-hidden="true">
-            <div class="seg industry" style="--l:26.667%;--w:21.667%;--d:.25s">OSF HealthCare</div>
-          </div>
-          <div class="lane" aria-hidden="true">
-            <div class="seg teaching" style="--l:0%;--w:48.333%;--d:.05s">TA, C++ programming</div>
-            <div class="seg teaching now" style="--l:71.667%;--w:28.333%;--d:.4s">TA, Iowa</div>
-          </div>
-        </div>
-      </div>
-      <p class="note">Part of my research looks at how people track their health. This is the same idea turned on my own last five years. The colors mark each entry further down the page.</p>
-    </div>
-  </div>
-</section>
 
 <style>
 main section{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:56px}
@@ -341,40 +280,6 @@ h3{font:600 18px/1.35 var(--body)}
   </div>
 </section>
 
-<style>
-.courses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.courses li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teaching);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
-.courses h3{font-size:17px}
-.courses .org{color:var(--soft);font-size:15px}
-@media (max-width:640px){.courses{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="teaching">
-  <div class="shell two">
-    <h2>Teaching</h2>
-    <ul class="courses">
-      <li>
-        <p class="mono">CS:4510 · Fall 2026</p>
-        <h3>Human-Computer Interaction</h3>
-        <p class="org">Teaching assistant · University of Iowa</p>
-      </li>
-      <li>
-        <p class="mono">CS:3640 · Spring 2026</p>
-        <h3>Introduction to Networks and Their Applications</h3>
-        <p class="org">Teaching assistant · University of Iowa</p>
-      </li>
-      <li>
-        <p class="mono">CS:2230 · Fall 2025</p>
-        <h3>Computer Science II: Data Structures</h3>
-        <p class="org">Teaching assistant · University of Iowa</p>
-      </li>
-      <li>
-        <p class="mono">CSCI 240, CSCI 241 · 2022 – 2024</p>
-        <h3>Computer Programming in C++ and Intermediate Programming in C++</h3>
-        <p class="org">Teaching assistant for four semesters · Northern Illinois University</p>
-      </li>
-    </ul>
-  </div>
-</section>
 
 <style>
 .work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
