@@ -60,12 +60,14 @@ img{max-width:100%}
 .hero .shell{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:center}
 .hero .mono{color:var(--plum)}
 .hero h1{font:400 clamp(2.8rem,7.2vw,5.2rem)/1 var(--display);letter-spacing:-.03em;margin:14px 0 24px}
-.hero h1 em{font-style:italic;color:var(--plum)}
+.hero h1 em{font-style:normal;color:inherit}
 .thesis{font:400 clamp(1.3rem,2.1vw,1.6rem)/1.35 var(--display);max-width:23em}
 .thesis em{font-style:italic;color:var(--plum)}
 .pills{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .pills a{display:inline-block;font-size:15px;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);transition:background .15s,color .15s,transform .15s}
 .pills a:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+.pills li:first-child a{background:var(--tint);border-color:var(--plum);color:var(--plum)}
+.pills li:first-child a:hover{background:var(--plum);border-color:var(--plum);color:var(--paper)}
 .portrait{position:relative;width:280px;order:-1;justify-self:start;margin:12px 14px 14px 0}
 .portrait::before{content:"";position:absolute;inset:0;border:1.5px solid var(--plum);border-radius:140px 140px 20px 20px;transform:translate(14px,14px)}
 .portrait img{position:relative;display:block;width:280px;height:350px;object-fit:cover;border-radius:140px 140px 20px 20px;background:var(--tint)}
@@ -90,7 +92,10 @@ img{max-width:100%}
 </section>
 
 <style>
-.study,.research,.industry,.teaching{--c:var(--plum)}
+.study{--c:var(--plum)}.research{--c:var(--research)}.industry{--c:var(--industry)}.teaching{--c:var(--teaching)}
+.key{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;font-weight:500;color:var(--soft)}
+.key li{display:flex;align-items:center;gap:8px}
+.key li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 </style>
 
 <style>
@@ -208,7 +213,7 @@ h3{font:600 18px/1.35 var(--body)}
 <style>
 .places{display:flex;flex-direction:column}
 .place{padding:26px 0;border-top:1px solid var(--line)}
-.place:first-child{padding-top:0;border-top:0}
+.place:first-of-type{padding-top:0;border-top:0}
 .place:last-child{padding-bottom:0}
 .place>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 18px;margin-bottom:16px}
 .place>header h3{font:400 25px/1.2 var(--display);letter-spacing:-.01em}
@@ -224,6 +229,11 @@ h3{font:600 18px/1.35 var(--body)}
   <div class="shell two">
     <h2>Experience</h2>
     <div class="places">
+      <ul class="key" aria-label="What the dot colors mean">
+        <li class="research">Research</li>
+        <li class="teaching">Teaching</li>
+        <li class="industry">Industry</li>
+      </ul>
       <article class="place">
         <header><h3>University of Iowa</h3><p class="mono">Iowa City, IA · 2025 – now</p></header>
         <ul class="roles">
